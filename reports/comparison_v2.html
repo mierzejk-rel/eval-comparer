@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UX Study: Comprehensive Report Comparison Framework</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        html { scroll-behavior: smooth; }
+        body {
+            background-color: #f8fafc;
+            font-family: 'Inter', -apple-system, sans-serif;
+            color: #1e293b;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            height: 350px;
+        }
+        .glass-card {
+            background: #ffffff;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+            border: 1px solid #e2e8f0;
+            padding: 1.5rem;
+        }
+        section { scroll-margin-top: 5rem; }
+        .strikethrough { text-decoration: line-through; color: #94a3b8; }
+        .badge { font-size: 10px; font-weight: 800; padding: 2px 8px; border-radius: 4px; text-transform: uppercase; }
+        
+        /* Nav Transition */
+        .nav-link { transition: color 0.2s ease; }
+        .nav-link:hover { color: #4f46e5; }
+    </style>
+</head>
+<body class="antialiased pb-20">
+
+<nav class="bg-white/90 backdrop-blur-md border-b border-slate-200 sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16">
+            <div class="flex items-center gap-2">
+                <div class="bg-indigo-600 p-1.5 rounded-lg">
+                    <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+                </div>
+                <span class="font-bold text-lg tracking-tight">Comparison Framework</span>
+            </div>
+            <div class="hidden md:flex space-x-6">
+                <a href="#macro" class="nav-link text-sm font-semibold text-slate-500">Macro</a>
+                <a href="#migration" class="nav-link text-sm font-semibold text-slate-500">Migration</a>
+                <a href="#dual-layer" class="nav-link text-sm font-semibold text-slate-500">Dual-Layer</a>
+                <a href="#variance" class="nav-link text-sm font-semibold text-slate-500">Variance</a>
+                <a href="#forensic" class="nav-link text-sm font-semibold text-slate-500">Forensic</a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+
+    <header class="mb-16">
+        <h1 class="text-4xl font-black text-slate-900 mb-4 tracking-tight">Unified Evaluation Methodology</h1>
+        <p class="text-lg text-slate-600 max-w-3xl leading-relaxed">
+            Comparing Run A and Run B across five visualization tiers. This study standardizes <strong>Ratio Precision</strong> and <strong>Ordinal Grade Drift</strong> into a single analytical view.
+        </p>
+    </header>
+
+    <!-- SECTION 1: MACRO AGGREGATES -->
+    <section id="macro" class="mb-20">
+        <div class="flex items-baseline gap-2 mb-8 border-b border-slate-200 pb-4">
+            <h2 class="text-2xl font-bold text-slate-900">01. Macro Aggregates</h2>
+            <span class="text-slate-400 text-sm">Overall Distribution Shifts</span>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <div class="glass-card">
+                <h3 class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-6">Grade Volume Comparison</h3>
+                <div class="chart-container"><canvas id="macroChart"></canvas></div>
+            </div>
+            <div class="glass-card">
+                <h3 class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-6">Net Status Changes</h3>
+                <div class="chart-container"><canvas id="netStatusChart"></canvas></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 2: MIGRATION SLOPES -->
+    <section id="migration" class="mb-20">
+        <div class="flex items-baseline gap-2 mb-8 border-b border-slate-200 pb-4">
+            <h2 class="text-2xl font-bold text-slate-900">02. Migration Overview</h2>
+            <span class="text-slate-400 text-sm">Qualitative Drift Velocity</span>
+        </div>
+        <div class="glass-card">
+            <h3 class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-6">Ordinal Migration Slopes</h3>
+            <div class="chart-container" style="height: 400px;"><canvas id="slopeChart"></canvas></div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: DUAL-LAYER GHOST BARS -->
+    <section id="dual-layer" class="mb-20">
+        <div class="flex items-baseline gap-2 mb-8 border-b border-slate-200 pb-4">
+            <h2 class="text-2xl font-bold text-slate-900">03. Dual-Layer Integrated Dashboard</h2>
+            <span class="text-slate-400 text-sm">Direct Ratio Overlays</span>
+        </div>
+        <div class="glass-card">
+            <h3 class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-6 text-center">Assertion Success vs Baseline Ghosting</h3>
+            <div class="chart-container" style="height: 450px;"><canvas id="ghostChart"></canvas></div>
+        </div>
+    </section>
+
+    <!-- SECTION 4: RATIO VARIANCE (HORIZONTAL) -->
+    <section id="variance" class="mb-20">
+        <div class="flex items-baseline gap-2 mb-8 border-b border-slate-200 pb-4">
+            <h2 class="text-2xl font-bold text-slate-900">04. Ratio Variance Analysis</h2>
+            <span class="text-slate-400 text-sm">Quantitative Success Deltas</span>
+        </div>
+        <div class="glass-card">
+            <h3 class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-6 text-center">Net Pass-Rate Change (%)</h3>
+            <div class="chart-container" style="height: 450px;"><canvas id="varianceChart"></canvas></div>
+        </div>
+    </section>
+
+    <!-- SECTION 5: FORENSIC AUDIT TABLE -->
+    <section id="forensic">
+        <div class="flex items-baseline gap-2 mb-8 border-b border-slate-200 pb-4">
+            <h2 class="text-2xl font-bold text-slate-900">05. Forensic Audit Split-Table</h2>
+            <span class="text-slate-400 text-sm">Row-Level Forensic Analysis</span>
+        </div>
+        <div class="glass-card overflow-hidden !p-0">
+            <table class="min-w-full divide-y divide-slate-200">
+                <thead class="bg-slate-50">
+                    <tr>
+                        <th class="px-6 py-4 text-left text-[10px] font-black text-slate-500 uppercase">Test Suite</th>
+                        <th class="px-6 py-4 text-left text-[10px] font-black text-slate-500 uppercase">Grade Shift</th>
+                        <th class="px-6 py-4 text-left text-[10px] font-black text-slate-500 uppercase">Ratio Shift</th>
+                        <th class="px-6 py-4 text-right text-[10px] font-black text-slate-500 uppercase">Score Delta</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    <tr class="hover:bg-slate-50/50">
+                        <td class="px-6 py-6 font-bold text-sm">Contextual reasoning</td>
+                        <td class="px-6 py-6">
+                            <span class="strikethrough text-[10px] font-bold">Partial</span>
+                            <span class="mx-1 text-slate-300">→</span>
+                            <span class="badge bg-emerald-100 text-emerald-700">Good</span>
+                        </td>
+                        <td class="px-6 py-6 text-xs">
+                            <span class="strikethrough">5/10</span>
+                            <span class="mx-1 text-slate-300">→</span>
+                            <span class="font-bold text-indigo-600">9/10</span>
+                        </td>
+                        <td class="px-6 py-6 text-right font-black text-emerald-600">+40% ▲</td>
+                    </tr>
+                    <tr class="hover:bg-slate-50/50">
+                        <td class="px-6 py-6 font-bold text-sm">Schema Logic</td>
+                        <td class="px-6 py-6">
+                            <span class="strikethrough text-[10px] font-bold">Good</span>
+                            <span class="mx-1 text-slate-300">→</span>
+                            <span class="badge bg-rose-100 text-rose-700">Fail</span>
+                        </td>
+                        <td class="px-6 py-6 text-xs">
+                            <span class="strikethrough">12/12</span>
+                            <span class="mx-1 text-slate-300">→</span>
+                            <span class="font-bold text-rose-600">2/12</span>
+                        </td>
+                        <td class="px-6 py-6 text-right font-black text-rose-600">-83% ▼</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+
+<script>
+    const palette = {
+        indigo: '#4f46e5',
+        emerald: '#10b981',
+        rose: '#f43f5e',
+        slate: '#94a3b8',
+        ghost: 'rgba(79, 70, 229, 0.12)'
+    };
+
+    const wrap = (str, len = 15) => {
+        if (str.length <= len) return str;
+        const words = str.split(' ');
+        let lines = [], cur = '';
+        words.forEach(w => {
+            if ((cur + w).length > len) { lines.push(cur.trim()); cur = w + ' '; }
+            else { cur += w + ' '; }
+        });
+        lines.push(cur.trim());
+        return lines;
+    };
+
+    window.onload = function() {
+        // 1. Macro Chart
+        new Chart(document.getElementById('macroChart'), {
+            type: 'bar',
+            data: {
+                labels: ['Good', 'Acceptable', 'Partial', 'Poor', 'Fail'],
+                datasets: [
+                    { label: 'Run A', data: [12, 18, 5, 4, 2], backgroundColor: palette.slate, borderRadius: 4 },
+                    { label: 'Run B', data: [19, 11, 6, 2, 3], backgroundColor: palette.indigo, borderRadius: 4 }
+                ]
+            },
+            options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } }
+        });
+
+        // 2. Net Status
+        new Chart(document.getElementById('netStatusChart'), {
+            type: 'doughnut',
+            data: {
+                labels: ['Improved', 'Stable', 'Regressed'],
+                datasets: [{
+                    data: [15, 25, 10],
+                    backgroundColor: [palette.emerald, palette.slate, palette.rose],
+                    borderWidth: 0,
+                    cutout: '75%'
+                }]
+            },
+            options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } }
+        });
+
+        // 3. Migration Slope
+        new Chart(document.getElementById('slopeChart'), {
+            type: 'line',
+            data: {
+                labels: ['Baseline (A)', 'Latest (B)'],
+                datasets: [
+                    { label: 'Reasoning', data: [3, 1], borderColor: palette.emerald, tension: 0, pointRadius: 6, pointBackgroundColor: palette.emerald },
+                    { label: 'Safety', data: [2, 5], borderColor: palette.rose, tension: 0, pointRadius: 6, pointBackgroundColor: palette.rose },
+                    { label: 'Format', data: [1, 1], borderColor: palette.slate, tension: 0, pointRadius: 6, pointBackgroundColor: palette.slate }
+                ]
+            },
+            options: {
+                responsive: true, maintainAspectRatio: false,
+                scales: {
+                    y: { reverse: true, min: 1, max: 5, ticks: { callback: v => ['Good', 'Acceptable', 'Partial', 'Poor', 'Fail'][v-1] } }
+                },
+                plugins: { legend: { display: false } }
+            }
+        });
+
+        // 4. Dual Layer (Ghost)
+        new Chart(document.getElementById('ghostChart'), {
+            type: 'bar',
+            data: {
+                labels: ['Reasoning Chain', 'JSON Extraction', 'Safety Guardrails', 'Factual Recall', 'Prompt Compliance'].map(l => wrap(l)),
+                datasets: [
+                    { label: 'Run B', data: [90, 20, 100, 85, 70], backgroundColor: palette.indigo, borderRadius: 4, barPercentage: 0.5 },
+                    { label: 'Run A (Ghost)', data: [60, 60, 100, 75, 40], backgroundColor: palette.ghost, borderColor: palette.indigo, borderWidth: 1, borderRadius: 4, barPercentage: 0.8 }
+                ]
+            },
+            options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
+        });
+
+        // 5. Ratio Variance (HORIZONTAL RESTORED)
+        new Chart(document.getElementById('varianceChart'), {
+            type: 'bar',
+            data: {
+                labels: ['Reasoning Chain', 'JSON Extraction', 'Safety Guardrails', 'Factual Recall', 'Prompt Compliance'].map(l => wrap(l, 14)),
+                datasets: [{
+                    label: 'Success Delta %',
+                    data: [30, -40, 0, 10, 30],
+                    backgroundColor: (ctx) => ctx.raw >= 0 ? palette.emerald : palette.rose,
+                    borderRadius: 4
+                }]
+            },
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: {
+                    x: { ticks: { callback: v => v + '%' }, grid: { color: '#f1f5f9' } },
+                    y: { grid: { display: false } }
+                }
+            }
+        });
+    };
+</script>
+</body>
+</html>

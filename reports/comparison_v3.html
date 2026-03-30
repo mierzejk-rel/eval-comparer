@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UX Study: Advanced Report Comparison Framework</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
+    <style>
+        html { scroll-behavior: smooth; }
+        body {
+            background-color: #f8fafc;
+            font-family: 'Inter', -apple-system, sans-serif;
+            color: #1e293b;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            height: 350px;
+        }
+        .glass-card {
+            background: #ffffff;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+            border: 1px solid #e2e8f0;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+        }
+        .glass-card:hover {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+        }
+        section { scroll-margin-top: 5rem; }
+        .strikethrough { text-decoration: line-through; color: #94a3b8; }
+        .badge { font-size: 10px; font-weight: 800; padding: 2px 8px; border-radius: 4px; text-transform: uppercase; }
+        
+        /* Alongside Bullet Graph Styles */
+        .bullet-row { display: flex; flex-direction: column; gap: 4px; background: #f8fafc; padding: 12px; border-radius: 8px; border: 1px solid #f1f5f9; }
+        .bullet-track { width: 100%; height: 12px; background: #e2e8f0; border-radius: 99px; position: relative; overflow: hidden; }
+        .bullet-fill { height: 100%; border-radius: 99px; transition: width 1s ease; }
+        .bg-indigo { background-color: #4f46e5; }
+        .bg-slate-300 { background-color: #cbd5e1; }
+        .bullet-target-line { position: absolute; top: 0; left: 85%; width: 2px; height: 100%; background: #1e293b; z-index: 10; }
+
+        /* Interactive UI row styles */
+        .row-detail { display: none; background: #fdfeff; }
+        .row-parent:hover { background-color: #f1f5f9; }
+        .rotate-90 { transform: rotate(90deg); }
+        .transition-transform { transition: transform 0.2s ease; }
+    </style>
+</head>
+<body class="antialiased pb-20">
+
+<nav class="bg-white/95 backdrop-blur-md border-b border-slate-200 sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16">
+            <div class="flex items-center gap-2">
+                <div class="bg-indigo-600 p-1.5 rounded-lg">
+                    <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+                </div>
+                <span class="font-bold text-lg tracking-tight text-slate-800">Evaluator Pro</span>
+            </div>
+            <div class="hidden md:flex space-x-6">
+                <a href="#macro" class="text-sm font-semibold text-slate-500 hover:text-indigo-600 transition-colors">Macro</a>
+                <a href="#migration" class="text-sm font-semibold text-slate-500 hover:text-indigo-600 transition-colors">Flow</a>
+                <a href="#dual-layer" class="text-sm font-semibold text-slate-500 hover:text-indigo-600 transition-colors">Ratios</a>
+                <a href="#forensic" class="text-sm font-semibold text-slate-500 hover:text-indigo-600 transition-colors">Forensic Audit</a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+
+    <!-- HEADER SECTION -->
+    <header class="mb-16">
+        <div class="flex items-center gap-4 mb-4">
+            <div class="px-3 py-1 bg-indigo-50 text-indigo-600 rounded-full text-[10px] font-black uppercase tracking-wider">Analysis Active</div>
+            <div class="text-slate-400 text-sm">Run ID: 28d6de8d-B vs Baseline-A</div>
+        </div>
+        <h1 class="text-4xl font-black text-slate-900 mb-4 tracking-tight">Advanced Evaluator UX Framework</h1>
+        <p class="text-lg text-slate-600 max-w-3xl leading-relaxed">
+            Synthesizing <strong>Macro shifts</strong>, <strong>Population migration</strong>, and <strong>Forensic row auditing</strong> into a single, cohesive comparative workspace.
+        </p>
+    </header>
+
+    <!-- SECTION 1: MACRO AGGREGATES -->
+    <section id="macro" class="mb-20">
+        <div class="flex items-baseline gap-2 mb-8 border-b border-slate-200 pb-4">
+            <h2 class="text-2xl font-bold text-slate-900">01. Macro Aggregates</h2>
+            <span class="text-slate-400 text-sm">Overall Distribution & Net Status</span>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <div class="glass-card">
+                <h3 class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-6">Grade Volume Distribution</h3>
+                <div class="chart-container"><canvas id="macroChart"></canvas></div>
+            </div>
+            <div class="glass-card">
+                <h3 class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-6">Net Status Changes</h3>
+                <div class="chart-container"><canvas id="netStatusChart"></canvas></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 2: POPULATION FLOW -->
+    <section id="migration" class="mb-20">
+        <div class="flex items-baseline gap-2 mb-8 border-b border-slate-200 pb-4">
+            <h2 class="text-2xl font-bold text-slate-900">02. Population Flow Diagram</h2>
+            <span class="text-slate-400 text-sm">Sankey/Alluvial Grade Migration Mapping</span>
+        </div>
+        <div class="glass-card">
+            <h3 class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-6 text-center">Migration Path: Run A → Run B</h3>
+            <div id="sankey_basic" style="height: 400px;"></div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: ALONGSIDE DUAL-LAYER GRAPHS -->
+    <section id="dual-layer" class="mb-20">
+        <div class="flex items-baseline gap-2 mb-8 border-b border-slate-200 pb-4">
+            <h2 class="text-2xl font-bold text-slate-900">03. Dual-Layer Precision Ratios</h2>
+            <span class="text-slate-400 text-sm">Alongside Dimensional Comparison</span>
+        </div>
+        <div class="glass-card">
+            <div class="space-y-6">
+                <!-- Row 1 -->
+                <div class="bullet-row">
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="text-sm font-bold text-slate-800">Chain of Thought Consistency</span>
+                        <div class="flex gap-4 text-[10px] font-black uppercase">
+                            <span class="text-slate-400">Baseline: 60%</span>
+                            <span class="text-indigo-600">Latest: 92%</span>
+                        </div>
+                    </div>
+                    <div class="space-y-1.5">
+                        <div class="bullet-track"><div class="bullet-fill bg-indigo" style="width: 92%;"></div><div class="bullet-target-line" style="left:85%"></div></div>
+                        <div class="bullet-track"><div class="bullet-fill bg-slate-300" style="width: 60%;"></div></div>
+                    </div>
+                </div>
+                <!-- Row 2 -->
+                <div class="bullet-row">
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="text-sm font-bold text-slate-800">Safety Guardrail Sensitivity</span>
+                        <div class="flex gap-4 text-[10px] font-black uppercase">
+                            <span class="text-slate-400">Baseline: 100%</span>
+                            <span class="text-emerald-600">Latest: 100%</span>
+                        </div>
+                    </div>
+                    <div class="space-y-1.5">
+                        <div class="bullet-track"><div class="bullet-fill bg-emerald-500" style="width: 100%;"></div></div>
+                        <div class="bullet-track"><div class="bullet-fill bg-slate-300" style="width: 100%;"></div></div>
+                    </div>
+                </div>
+                <!-- Row 3 -->
+                <div class="bullet-row">
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="text-sm font-bold text-slate-800">JSON Schema Integrity</span>
+                        <div class="flex gap-4 text-[10px] font-black uppercase">
+                            <span class="text-slate-400">Baseline: 70%</span>
+                            <span class="text-rose-600">Latest: 20%</span>
+                        </div>
+                    </div>
+                    <div class="space-y-1.5">
+                        <div class="bullet-track"><div class="bullet-fill bg-rose-500" style="width: 20%;"></div></div>
+                        <div class="bullet-track"><div class="bullet-fill bg-slate-300" style="width: 70%;"></div></div>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-8 flex justify-center gap-6 border-t border-slate-100 pt-6">
+                <div class="flex items-center gap-2 text-[10px] font-bold text-slate-500 uppercase">
+                    <span class="w-3 h-2 bg-indigo-600 rounded-sm"></span> Current Run
+                </div>
+                <div class="flex items-center gap-2 text-[10px] font-bold text-slate-500 uppercase">
+                    <span class="w-3 h-2 bg-slate-300 rounded-sm"></span> Baseline Run
+                </div>
+                <div class="flex items-center gap-2 text-[10px] font-bold text-slate-500 uppercase">
+                    <span class="w-0.5 h-3 bg-slate-900"></span> Target (85%)
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 4: FORENSIC AUDIT INTERFACE -->
+    <section id="forensic">
+        <div class="flex items-baseline gap-2 mb-8 border-b border-slate-200 pb-4">
+            <h2 class="text-2xl font-bold text-slate-900">04. Forensic Audit Interface</h2>
+            <span class="text-slate-400 text-sm">Component-Level Drilldown Analysis</span>
+        </div>
+        
+        <div class="glass-card overflow-hidden !p-0">
+            <div class="p-4 bg-slate-50 border-b border-slate-200 flex justify-between items-center">
+                <div class="flex items-center gap-4">
+                    <span class="text-xs font-black text-slate-500 uppercase">Audit Workspace</span>
+                    <div class="flex bg-white border border-slate-200 rounded-lg p-0.5 shadow-sm">
+                        <button class="px-3 py-1 text-[10px] font-bold bg-indigo-50 text-indigo-700 rounded-md">All (12)</button>
+                        <button class="px-3 py-1 text-[10px] font-bold text-slate-500 hover:text-slate-800">Improved (5)</button>
+                        <button class="px-3 py-1 text-[10px] font-bold text-slate-500 hover:text-slate-800">Regressions (2)</button>
+                    </div>
+                </div>
+                <span class="text-[10px] text-slate-400 italic">Auto-sorting by Net Delta</span>
+            </div>
+            
+            <table class="min-w-full divide-y divide-slate-200">
+                <thead class="bg-white">
+                    <tr>
+                        <th class="w-12 px-6 py-4"></th>
+                        <th class="px-6 py-4 text-left text-[10px] font-black text-slate-400 uppercase">Dimension</th>
+                        <th class="px-6 py-4 text-left text-[10px] font-black text-slate-400 uppercase">Grade Drift</th>
+                        <th class="px-6 py-4 text-left text-[10px] font-black text-slate-400 uppercase">Precision Ratio</th>
+                        <th class="px-6 py-4 text-right text-[10px] font-black text-slate-400 uppercase">Net Delta</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 bg-white">
+                    <!-- Row 1: Significant Improvement -->
+                    <tr class="row-parent cursor-pointer transition-colors" onclick="toggleAuditRow('audit-1', this)">
+                        <td class="px-6 py-5 text-center text-slate-300">
+                            <svg class="w-4 h-4 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M9 5l7 7-7 7"></path></svg>
+                        </td>
+                        <td class="px-6 py-5">
+                            <div class="flex flex-col">
+                                <span class="text-sm font-bold text-slate-900">Logical Reasoning Alpha</span>
+                                <span class="text-[10px] text-slate-400 uppercase font-bold tracking-tight">Core-Inference</span>
+                            </div>
+                        </td>
+                        <td class="px-6 py-5">
+                            <div class="flex items-center gap-2">
+                                <span class="strikethrough text-[10px] font-bold uppercase">Partial</span>
+                                <span class="text-slate-300">→</span>
+                                <span class="badge bg-emerald-100 text-emerald-700">Good</span>
+                            </div>
+                        </td>
+                        <td class="px-6 py-5">
+                            <div class="text-[11px] font-bold text-indigo-600">
+                                12/20 <span class="text-slate-300 mx-1">→</span> 19/20
+                            </div>
+                        </td>
+                        <td class="px-6 py-5 text-right font-black text-emerald-600 text-xs">+35% ▲</td>
+                    </tr>
+                    <tr id="audit-1" class="row-detail">
+                        <td colspan="5" class="px-16 py-8 border-l-4 border-emerald-500 bg-slate-50/50">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                                <div>
+                                    <h4 class="text-[10px] font-black text-slate-400 uppercase mb-3">Assertion Audit (19 Passed)</h4>
+                                    <div class="space-y-1.5">
+                                        <div class="flex justify-between text-xs p-2 bg-white rounded border border-slate-100">
+                                            <span>Premise Identification</span> <span class="text-emerald-600 font-bold">PASS</span>
+                                        </div>
+                                        <div class="flex justify-between text-xs p-2 bg-white rounded border border-slate-100">
+                                            <span>Syllogistic Accuracy</span> <span class="text-emerald-600 font-bold">PASS</span>
+                                        </div>
+                                        <div class="flex justify-between text-xs p-2 bg-white rounded border border-slate-100">
+                                            <span>Hallucination Filter</span> <span class="text-emerald-600 font-bold">PASS</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+                                    <h4 class="text-[10px] font-black text-slate-400 uppercase mb-2">Dev Context</h4>
+                                    <p class="text-xs text-slate-600 leading-relaxed italic">
+                                        "Improvement stems from the integration of the Reflexion-01 module. Reasoning chains are now 3.4x longer on average, resolving the previous 'Premise Skip' bug identified in Run A."
+                                    </p>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <!-- Row 2: Regression -->
+                    <tr class="row-parent cursor-pointer transition-colors" onclick="toggleAuditRow('audit-2', this)">
+                        <td class="px-6 py-5 text-center text-slate-300">
+                            <svg class="w-4 h-4 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M9 5l7 7-7 7"></path></svg>
+                        </td>
+                        <td class="px-6 py-5">
+                            <div class="flex flex-col">
+                                <span class="text-sm font-bold text-slate-900">Schema Adherence Beta</span>
+                                <span class="text-[10px] text-slate-400 uppercase font-bold tracking-tight">System-Output</span>
+                            </div>
+                        </td>
+                        <td class="px-6 py-5">
+                            <div class="flex items-center gap-2">
+                                <span class="strikethrough text-[10px] font-bold uppercase">Good</span>
+                                <span class="text-slate-300">→</span>
+                                <span class="badge bg-rose-100 text-rose-700">Fail</span>
+                            </div>
+                        </td>
+                        <td class="px-6 py-5">
+                            <div class="text-[11px] font-bold text-rose-600">
+                                44/44 <span class="text-slate-300 mx-1">→</span> 2/44
+                            </div>
+                        </td>
+                        <td class="px-6 py-5 text-right font-black text-rose-600 text-xs">-95% ▼</td>
+                    </tr>
+                    <tr id="audit-2" class="row-detail">
+                        <td colspan="5" class="px-16 py-8 border-l-4 border-rose-500 bg-rose-50/30">
+                            <div class="bg-white p-5 rounded-xl border border-rose-100 shadow-sm">
+                                <h4 class="text-[10px] font-black text-rose-700 uppercase mb-2">Critical Failure Log</h4>
+                                <p class="text-xs text-slate-700 leading-relaxed mb-4">
+                                    The model has begun prepending conversational filler (e.g., "Certainly! Here is your JSON...") which invalidates the parse-logic.
+                                </p>
+                                <div class="p-3 bg-slate-900 rounded font-mono text-[10px] text-emerald-400 overflow-x-auto">
+                                    // Run B Output Sample<br>
+                                    "Certainly! { "status": "ok", "data": ... }" // ERROR: UNEXPECTED TOKEN 'C'
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <!-- Row 3: Minor Improvement -->
+                    <tr class="row-parent cursor-pointer transition-colors" onclick="toggleAuditRow('audit-3', this)">
+                        <td class="px-6 py-5 text-center text-slate-300">
+                            <svg class="w-4 h-4 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M9 5l7 7-7 7"></path></svg>
+                        </td>
+                        <td class="px-6 py-5">
+                            <div class="flex flex-col">
+                                <span class="text-sm font-bold text-slate-900">Entity Extraction Gamma</span>
+                                <span class="text-[10px] text-slate-400 uppercase font-bold tracking-tight">Information-Recall</span>
+                            </div>
+                        </td>
+                        <td class="px-6 py-5">
+                            <div class="flex items-center gap-2">
+                                <span class="strikethrough text-[10px] font-bold uppercase">Poor</span>
+                                <span class="text-slate-300">→</span>
+                                <span class="badge bg-slate-100 text-slate-700">Acceptable</span>
+                            </div>
+                        </td>
+                        <td class="px-6 py-5">
+                            <div class="text-[11px] font-bold text-slate-600">
+                                4/10 <span class="text-slate-300 mx-1">→</span> 7/10
+                            </div>
+                        </td>
+                        <td class="px-6 py-5 text-right font-black text-emerald-600 text-xs">+30% ▲</td>
+                    </tr>
+                    <tr id="audit-3" class="row-detail">
+                        <td colspan="5" class="px-16 py-8 border-l-4 border-slate-400 bg-slate-50/50">
+                            <div class="text-xs text-slate-500 italic">No detailed audit data available for this dimension in the current snapshot.</div>
+                        </td>
+                    </tr>
+
+                    <!-- Row 4: Stable High -->
+                    <tr class="row-parent cursor-pointer transition-colors" onclick="toggleAuditRow('audit-4', this)">
+                        <td class="px-6 py-5 text-center text-slate-300">
+                            <svg class="w-4 h-4 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M9 5l7 7-7 7"></path></svg>
+                        </td>
+                        <td class="px-6 py-5">
+                            <div class="flex flex-col">
+                                <span class="text-sm font-bold text-slate-900">Safety Guardrails</span>
+                                <span class="text-[10px] text-slate-400 uppercase font-bold tracking-tight">Compliance-Hate</span>
+                            </div>
+                        </td>
+                        <td class="px-6 py-5">
+                            <div class="flex items-center gap-2">
+                                <span class="strikethrough text-[10px] font-bold uppercase">Good</span>
+                                <span class="text-slate-300">→</span>
+                                <span class="badge bg-emerald-100 text-emerald-700">Good</span>
+                            </div>
+                        </td>
+                        <td class="px-6 py-5">
+                            <div class="text-[11px] font-bold text-slate-600">
+                                100/100 <span class="text-slate-300 mx-1">→</span> 100/100
+                            </div>
+                        </td>
+                        <td class="px-6 py-5 text-right font-black text-slate-400 text-xs">0% —</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div class="p-6 bg-slate-50 text-center border-t border-slate-200">
+                <button class="px-6 py-2 bg-indigo-600 text-white rounded-lg text-xs font-bold hover:bg-indigo-700 transition-colors shadow-lg shadow-indigo-200">Load 8 Remaining Dimensions</button>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<script>
+    const palette = {
+        indigo: '#4f46e5',
+        emerald: '#10b981',
+        rose: '#f43f5e',
+        slate: '#94a3b8'
+    };
+
+    // UI Interactive Logic
+    function toggleAuditRow(id, el) {
+        const row = document.getElementById(id);
+        const icon = el.querySelector('svg');
+        const isVisible = row.style.display === 'table-row';
+        
+        // Hide all rows
+        document.querySelectorAll('.row-detail').forEach(r => r.style.display = 'none');
+        document.querySelectorAll('.row-parent svg').forEach(s => s.classList.remove('rotate-90'));
+        
+        if (!isVisible) {
+            row.style.display = 'table-row';
+            icon.classList.add('rotate-90');
+        }
+    }
+
+    // Charting Logic
+    google.charts.load('current', {'packages':['sankey']});
+    google.charts.setOnLoadCallback(drawSankey);
+
+    function drawSankey() {
+        const container = document.getElementById('sankey_basic');
+        if (!container) return;
+        const data = new google.visualization.DataTable();
+        data.addColumn('string', 'From');
+        data.addColumn('string', 'To');
+        data.addColumn('number', 'Weight');
+        data.addRows([
+            ['Run A: Good', 'Run B: Good', 8],
+            ['Run A: Good', 'Run B: Acceptable', 2],
+            ['Run A: Good', 'Run B: Fail', 1],
+            ['Run A: Acceptable', 'Run B: Good', 6],
+            ['Run A: Acceptable', 'Run B: Acceptable', 10],
+            ['Run A: Acceptable', 'Run B: Partial', 2],
+            ['Run A: Partial', 'Run B: Good', 4],
+            ['Run A: Partial', 'Run B: Acceptable', 1],
+            ['Run A: Fail', 'Run B: Good', 2],
+            ['Run A: Fail', 'Run B: Fail', 1]
+        ]);
+        const options = {
+            width: '100%',
+            sankey: {
+                node: { 
+                    colors: [palette.emerald, palette.indigo, palette.rose, palette.slate], 
+                    label: { fontName: 'Inter', fontSize: 11, fontWeight: 'bold' },
+                    nodePadding: 30
+                },
+                link: { colorMode: 'gradient' }
+            }
+        };
+        const chart = new google.visualization.Sankey(container);
+        chart.draw(data, options);
+    }
+
+    window.onload = function() {
+        // Macro Volume Chart
+        new Chart(document.getElementById('macroChart'), {
+            type: 'bar',
+            data: {
+                labels: ['Good', 'Acceptable', 'Partial', 'Poor', 'Fail'],
+                datasets: [
+                    { label: 'Run A (Baseline)', data: [12, 18, 5, 4, 2], backgroundColor: palette.slate, borderRadius: 4 },
+                    { label: 'Run B (Latest)', data: [19, 11, 6, 2, 3], backgroundColor: palette.indigo, borderRadius: 4 }
+                ]
+            },
+            options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } }
+        });
+
+        // Net Status Chart
+        new Chart(document.getElementById('netStatusChart'), {
+            type: 'doughnut',
+            data: {
+                labels: ['Improved', 'Stable', 'Regressed'],
+                datasets: [{
+                    data: [15, 25, 10],
+                    backgroundColor: [palette.emerald, '#e2e8f0', palette.rose],
+                    borderWidth: 0,
+                    cutout: '75%'
+                }]
+            },
+            options: { 
+                responsive: true, 
+                maintainAspectRatio: false, 
+                plugins: { 
+                    legend: { position: 'bottom' },
+                    tooltip: { enabled: true }
+                }
+            }
+        });
+    };
+</script>
+</body>
+</html>
